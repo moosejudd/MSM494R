@@ -1,0 +1,68 @@
+1) Reload should always be allowed
+•	Right now, after buying an upgrade, the game forces you to shoot before you can reload.
+•	Change reload logic so the player can reload anytime (as long as ammo is not already full and they are not already reloading).
+•	Pressing R should trigger reload even if the player has not fired since the last upgrade.
+Acceptance checks:
+•	After purchasing any upgrade, pressing R immediately reloads.
+•	Reload works even if ammo is at 0 or partially filled.
+•	Reload does nothing if ammo is already full.
+________________________________________
+2) Add simple instructions on the home screen
+On the home page (start menu), display instruction on how to play kinda of like :
+•	“Kill zombies by clicking on them.”
+•	“Press R to reload.”
+•	“On mobile: tap Reload.”
+Acceptance checks:
+•	Instructions are visible before starting the game.
+•	Same instructions appear on desktop and mobile.
+________________________________________
+3) Mobile support changes
+•	Add an on-screen Reload button for mobile users.
+•	Zombies should travel across the center of the screen on mobile (not too high or low).
+•	Make sure UI buttons (Start, Reload, any other controls) render in the correct position and don’t overlap the game area.
+Implementation notes:
+•	Detect touch/mobile using pointer or screen width, then show Reload button.
+•	Layout should be responsive using CSS positioning relative to the game container, not hardcoded window coordinates.
+Acceptance checks:
+•	On a phone-sized screen, the Reload button is visible and tappable.
+•	Zombies spawn and move through the vertical center area.
+•	Buttons stay anchored correctly when rotating the device or resizing.
+________________________________________
+4) Fix zoom shots
+•	When zoom is enabled, clicking a zombie should still register hits correctly.
+•	Adjust aim/hit detection so it accounts for zoom scaling and any camera offset.
+•	Ensure particles, hit markers, and damage numbers spawn at the correct world position while zoomed.
+Acceptance checks:
+•	Zoom on: clicking a zombie hits where you click.
+•	Zoom off: behavior stays correct.
+•	Blood particles spawn at the impact point in both modes.
+________________________________________
+Your runtime error: x is not defined
+The line:
+particles.current.push(new Particle(x, y, '#880000'));
+is running in a scope where x and y were never declared. That usually happens when you meant to use the hit position, but you only had it in another variable (like hitX/hitY, worldX/worldY, mouseX/mouseY, or impactPoint.x/impactPoint.y).
+Fast fix
+Find where you compute the impact position for the shot (the point where the zombie was clicked or where the raycast hit). Then replace x, y with the correct variables, or define them right before the particle loop.
+Example pattern (adjust names to match your code):
+const x = hitPos.x;
+const y = hitPos.y;
+
+// Blood particles
+for (let j = 0; j < 5; j++) {
+  particles.current.push(new Particle(x, y, '#880000'));
+}
+If you have zoom/camera transforms
+Make sure x and y are in the same coordinate space that Particle expects:
+•	If Particle expects world coordinates, use world coords (after reversing zoom/offset).
+•	If Particle expects screen/canvas coordinates, use screen coords.
+Typical conversion (conceptually):
+•	screen -> world: (screen - offset) / zoom
+•	world -> screen: world * zoom + offset
+So if your click gives you clientX/clientY, and your game uses world coords, you likely need:
+const rect = canvas.getBoundingClientRect();
+const screenX = e.clientX - rect.left;
+const screenY = e.clientY - rect.top;
+
+const x = (screenX - cameraOffsetX) / zoom;
+const y = (screenY - cameraOffsetY) / zoom;
+Then use those x,y for hit detection and particle spawning.

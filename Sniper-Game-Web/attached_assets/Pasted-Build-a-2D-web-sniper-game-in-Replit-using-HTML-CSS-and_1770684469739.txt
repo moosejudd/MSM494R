@@ -1,0 +1,191 @@
+Build a 2D web sniper game in Replit using HTML, CSS, and JavaScript with an HTML5 Canvas. The camera is a fixed “sniper nest” viewpoint. Zombies move left to right across the screen toward an end zone on the right. The goal is to clear waves that get progressively harder. Arcade vibe: snappy shooting, clear feedback, satisfying upgrades.
+
+Game loop and structure
+
+Use requestAnimationFrame with a delta time update.
+
+Organize code with classes/modules: Game, Player, Zombie, WaveManager, Shop/Upgrades, UI, Effects, Audio.
+
+Use placeholder shapes for art (rectangles/circles) but structure so sprites can be swapped in later.
+
+Core gameplay
+
+Zombies spawn on the left and walk to the right end zone.
+
+Each wave has a defined number of zombies, increasing difficulty by:
+
+More zombies per wave
+
+Faster average speed
+
+Higher HP
+
+More frequent “runner” types
+
+If a zombie reaches the end zone, the player loses a life or “base HP.” Game ends at 0.
+
+When all zombies in a wave are eliminated, show a wave clear screen and open the upgrade shop before the next wave starts.
+
+Shooting, weak spots, ammo, reload
+
+Mouse aim with a visible crosshair following the cursor.
+
+Left click fires a hitscan shot (instant line trace).
+
+Implement headshots as a weak spot:
+
+Define a head hitbox area (top portion of zombie body).
+
+Headshots deal a damage multiplier (example 2.0x to 3.0x) and give bonus score.
+
+Ammo system:
+
+Magazine capacity (upgradable)
+
+Reserve ammo (optional, arcade friendly, can be infinite or large; show it in HUD)
+
+If magazine is empty, shots cannot fire.
+
+Reload:
+
+Press R to reload.
+
+Reload takes time (upgradable reload speed).
+
+Show reload progress bar and a clear “Reloading…” status.
+
+Zoom (scope) and feel
+
+Right click (or Shift) toggles zoom.
+
+Zoom increases view scale and reduces sensitivity for precision.
+
+Draw a scope overlay: circular mask, darkened edges, cross lines.
+
+Add mild scope sway for feel, but keep it arcade light. Optional “hold breath” with Space and a stamina bar, but keep it simple.
+
+Upgrades and economy
+
+Award coins/points for kills, with bonuses for:
+
+Headshots
+
+Kill streaks (optional)
+
+Clearing waves quickly (optional)
+
+Between waves, open a shop menu overlay where the player can buy upgrades:
+
+Reload Time: decreases reload duration (ex: -10% per level, with a cap).
+
+Magazine Size: increases bullets per mag (ex: +2 per level).
+
+Shot Power: increases base damage (ex: +10% per level).
+
+Show current level, next upgrade cost, and how it changes stats.
+
+Costs scale upward each level to prevent runaway upgrades.
+
+Persist upgrades across waves within a run. Optional: save best score and some meta progression to localStorage.
+
+Zombie variety (arcade)
+
+At least 3 zombie types:
+
+Walker: slow, medium HP
+
+Runner: fast, low HP
+
+Tank: slow, high HP (big headshot weak spot still exists but smaller multiplier if you want balance)
+
+Visual differences via size/color/shape and simple animations (bob/walk cycle).
+
+Health bars appear when damaged or hovered.
+
+UI and screens
+
+Start screen with title and controls.
+
+HUD during play:
+
+Wave number
+
+Lives/base HP
+
+Score
+
+Coins
+
+Ammo: current mag / mag size (and reserve if used)
+
+Reload indicator/progress bar
+
+Zoom indicator
+
+Wave clear screen:
+
+Summary: kills, headshots, accuracy (track shots fired vs hits), coins earned
+
+Button: “Open Shop” / “Next Wave”
+
+Shop overlay between waves:
+
+3 upgrade buttons with costs and levels
+
+“Start Next Wave” button
+
+Game over screen:
+
+Final score, waves cleared, best score (store in localStorage)
+
+Restart button
+
+Feedback and polish
+
+Add satisfying effects:
+
+Muzzle flash at scope center
+
+Hit marker on hit, different marker/sound on headshot
+
+Zombie death pop animation and coin pop-up text
+
+Add simple audio (toggleable):
+
+Gunshot
+
+Empty mag click
+
+Reload
+
+Headshot ding
+
+Wave clear
+
+Add small screen shake on headshots or tank kills (very subtle).
+
+Controls
+
+Mouse move: aim
+
+Left click: shoot
+
+R: reload
+
+Right click or Shift: toggle zoom
+
+Space (optional): hold breath (reduces sway while stamina lasts)
+
+P: pause
+
+Deliverables
+
+Provide index.html, style.css, script.js.
+
+Game should run immediately on Replit.
+
+Include comments and clean, readable code.
+
+No external libraries required.
+
+Make sure the implementation matches: 2D, web, zombies move left to right, fixed sniper nest camera, arcade pacing, wave-based progression, upgrades for reload time, magazine size, and shot power, and headshots as weak spots.

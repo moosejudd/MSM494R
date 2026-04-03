@@ -1,0 +1,51 @@
+Additional Bug Fixes and Mechanics Corrections
+8.	Fix Shooting While Zoomed (Coordinate Bug)
+Problem
+When zoomed in, shots still register using the original screen coordinates instead of the zoomed camera coordinates. This causes bullets to fire in the wrong place or miss entirely.
+Required Fix
+All shooting and hit detection must use world space coordinates, not raw mouse screen coordinates.
+Implementation details
+• Convert mouse position to world coordinates after camera zoom/scale
+• Account for camera offset and zoom factor
+• Raycast or hitscan using transformed coordinates
+Formula idea
+worldX = (mouseX - cameraOffsetX) / zoom
+worldY = (mouseY - cameraOffsetY) / zoom
+Use worldX/worldY for:
+• bullet raycast
+• hit detection
+• crosshair position
+Result
+Shots land exactly where the crosshair is while zoomed.
+________________________________________
+9.	Scope Overlay Change (Simplify Visuals)
+Remove dark square around scope so it is circular in shape
+
+________________________________________
+10.	Upgrade While Out of Ammo Soft Lock Bug
+Problem
+If the player upgrades while ammo is 0, the gun sometimes becomes unusable and cannot shoot or reload.
+Cause
+Upgrade logic is likely resetting or breaking ammo/reload state variables.
+Required Fix
+After any upgrade purchase:
+• never leave ammo or reload timers in an invalid state
+• ensure gun can always shoot or reload
+Implementation rules
+• If ammo <= 0 after upgrade → automatically trigger reload
+• Do not reset reload timer incorrectly
+• Preserve current magazine/maxAmmo values safely
+Safe behavior
+Player should always be able to:
+• shoot if ammo > 0
+• reload if ammo == 0
+Never get stuck unable to reload fire.
+________________________________________
+11.	Base Health Starting at 90 Percent Bug
+Problem
+Base health starts at 90 percent instead of 100 percent.
+Cause
+Likely:
+• health initialized to 90 accidentally
+• or damage applied on game start
+• or UI bar not synced with maxHealth
